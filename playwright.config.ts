@@ -45,6 +45,8 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      // anytime we run a new test, the setup project will run first
+      // and the rest of the test will run
       name: "setup",
       testMatch: /.*\.setup\.ts/,
     },
