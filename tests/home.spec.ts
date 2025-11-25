@@ -6,6 +6,7 @@ test.describe("Home page with no auth", () => {
   });
 
   test("visual test", async ({ page }) => {
+
     await page.waitForLoadState("networkidle");
     await expect(page).toHaveScreenshot("home-page-no-auth.png", {
       mask: [page.getByTitle("Practice Software Testing - Toolshop")],
@@ -24,7 +25,11 @@ test.describe("Home page with no auth", () => {
 
   test("grid loads with 9 items", async ({ page }) => {
     const productGrid = page.locator(".col-md-9");
-    await expect(productGrid.getByRole("link")).toHaveCount(9);
+    const productCount = await productGrid.count();
+    await page.waitForTimeout(5000);
+    console.log(`Product NUM: ${productCount}`);
+    //await expect(productGrid.getByRole("link")).toHaveCount(9);
+    //await expect(productGrid.getByRole("link")).toHaveCount(9);
     expect(await productGrid.getByRole("link").count()).toBe(9);
   });
 
